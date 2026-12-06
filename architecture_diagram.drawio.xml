@@ -1,0 +1,126 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="AI BMS Architecture" id="arch1">
+    <mxGraphModel dx="1426" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Data Sources -->
+        <mxCell id="data" value="dataset/&#10;CSV Files&#10;(regular_alt,&#10;second_life,&#10;recommissioned)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0066cc;" vertex="1" parent="1">
+          <mxGeometry x="100" y="50" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Data Loader -->
+        <mxCell id="loader" value="src/data_loader.py&#10;load_battery_data()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#880e4f;" vertex="1" parent="1">
+          <mxGeometry x="300" y="50" width="120" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Preprocessing -->
+        <mxCell id="preproc" value="src/preprocessing.py&#10;clean_data()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#880e4f;" vertex="1" parent="1">
+          <mxGeometry x="470" y="50" width="120" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Features -->
+        <mxCell id="features" value="src/feature_engineering.py&#10;create_soc/soh/rul&#10;thermal_stress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#880e4f;" vertex="1" parent="1">
+          <mxGeometry x="640" y="50" width="120" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Models -->
+        <mxCell id="soc" value="src/soc_model.py&#10;RandomForest&#10;soc_model.pkl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="soh" value="src/soh_model.py&#10;RandomForest&#10;soh_model.pkl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="430" y="180" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rul" value="src/rul_model.py&#10;RandomForest&#10;rul_model.pkl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="560" y="180" width="100" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- Main.py -->
+        <mxCell id="main" value="main.py&#10;(Training Orchestrator)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff59d;strokeColor=#f57f17;" vertex="1" parent="1">
+          <mxGeometry x="420" y="280" width="140" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- App.py -->
+        <mxCell id="app" value="app.py&#10;Streamlit UI&#10;(Predict + Dashboard)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="400" y="450" width="160" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- DB -->
+        <mxCell id="db" value="battery_data.db&#10;(SQLite History)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="250" y="580" width="120" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Dashboards -->
+        <mxCell id="dash" value="Dashboards&#10;Plotly Charts&#10;Forecasts/Faults" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;" vertex="1" parent="1">
+          <mxGeometry x="500" y="580" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Arrows -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="data" target="loader">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="loader" target="preproc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="preproc" target="features">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="features" target="soc">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="130" as="sourcePoint"/>
+            <mxPoint x="350" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="features" target="soh">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="130" as="sourcePoint"/>
+            <mxPoint x="480" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="features" target="rul">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="130" as="sourcePoint"/>
+            <mxPoint x="610" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" value="orchestrates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="main" target="loader">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="orchestrates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0;" edge="1" parent="1" source="main" target="preproc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="orchestrates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="main" target="features">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="train" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="main" target="soc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5" value="train" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="main" target="soh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m6" value="train" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="main" target="rul">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="app1" value="load models" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;entryX=0;entryY=1;" edge="1" parent="1" source="soc" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="app2" value="load models" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;entryX=0.25;entryY=1;" edge="1" parent="1" source="soh" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="app3" value="load models" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;entryX=0.75;entryY=1;" edge="1" parent="1" source="rul" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pred" value="predict" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="app" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash1" value="dashboards" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="app" target="dash">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="580" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
